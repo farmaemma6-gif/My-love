@@ -1,0 +1,53 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle, #fff5f7 0%, #fce4ec 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+}
+
+.container {
+    text-align: center;
+    z-index: 10;
+}
+
+.blooming-text {
+    font-size: 5rem;
+    color: #d81b60;
+    opacity: 0;
+    transform: scale(0.5);
+    filter: blur(10px);
+    animation: bloom 3s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    letter-spacing: 5px;
+    text-shadow: 0 10px 20px rgba(216, 27, 96, 0.2);
+}
+
+.sub-text {
+    color: #ad1457;
+    opacity: 0;
+    animation: fadeIn 2s 1.5s forwards;
+    font-style: italic;
+}
+
+@keyframes bloom {
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeIn {
+    to { opacity: 0.8; }
+}
+
+#flowerCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
